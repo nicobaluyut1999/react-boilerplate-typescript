@@ -1,6 +1,6 @@
-# Contributing to react-boilerplate
+# Contributing to react-boilerplate-typescript
 
-Love react-boilerplate and want to help? Thanks so much, there's something to do for everybody!
+Love react-boilerplate-typescript and want to help? Thanks so much, there's something to do for everybody!
 
 Please take a moment to review this document in order to make the contribution process easy and effective for everyone involved.
 
@@ -8,7 +8,7 @@ Following these guidelines helps to communicate that you respect the time of the
 
 ## Using the issue tracker
 
-The [issue tracker](https://github.com/react-boilerplate/react-boilerplate/issues) is
+The [issue tracker](https://github.com/nicobaluyut1999/react-boilerplate-typescript/issues) is
 the preferred channel for [bug reports](#bugs), [features requests](#features)
 and [submitting pull requests](#pull-requests).
 
@@ -87,10 +87,8 @@ project's developers might not want to merge into the project.
 Please adhere to the coding conventions used throughout a project (indentation,
 accurate comments, etc.) and any other requirements (such as test coverage).
 
-Since the `master` branch is what people actually use in production, we have a
-`dev` branch that unstable changes get merged into first. Only when we
-consider that stable we merge it into the `master` branch and release the
-changes for real.
+This repository has a single long-lived branch, `master`. Base topic branches
+on `master` and open pull requests against it.
 
 Adhering to the following process is the best way to get your work
 included in the project:
@@ -99,21 +97,21 @@ included in the project:
 
     ```bash
     # Clone your fork of the repo into the current directory
-    git clone https://github.com/<your-username>/react-boilerplate.git
+    git clone https://github.com/<your-username>/react-boilerplate-typescript.git
     # Navigate to the newly cloned directory
-    cd react-boilerplate
+    cd react-boilerplate-typescript
     # Assign the original repo to a remote called "upstream"
-    git remote add upstream https://github.com/react-boilerplate/react-boilerplate.git
+    git remote add upstream https://github.com/nicobaluyut1999/react-boilerplate-typescript.git
     ```
 
 2.  If you cloned a while ago, get the latest changes from upstream:
 
     ```bash
-    git checkout dev
-    git pull upstream dev
+    git checkout master
+    git pull upstream master
     ```
 
-3.  Create a new topic branch (off the `dev` branch) to contain your feature, change, or fix:
+3.  Create a new topic branch (off the `master` branch) to contain your feature, change, or fix:
 
     ```bash
     git checkout -b <topic-branch-name>
@@ -121,10 +119,10 @@ included in the project:
 
 4.  Commit your changes in logical chunks. Please adhere to these [git commit message guidelines](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html) or your code is unlikely be merged into the main project. Use Git's [interactive rebase](https://help.github.com/articles/about-git-rebase/) feature to tidy up your commits before making them public.
 
-5.  Locally merge (or rebase) the upstream dev branch into your topic branch:
+5.  Locally merge (or rebase) the upstream master branch into your topic branch:
 
     ```bash
-    git pull [--rebase] upstream dev
+    git pull [--rebase] upstream master
     ```
 
 6.  Push your topic branch up to your fork:
@@ -137,11 +135,11 @@ included in the project:
     with a clear title and description.
 
 **IMPORTANT**: By submitting a patch, you agree to allow the project
-owners to license your work under the terms of the [MIT License](https://github.com/react-boilerplate/react-boilerplate/blob/master/LICENSE.md).
+owners to license your work under the terms of the [MIT License](./LICENSE.md).
 
 # Collaborating guidelines
 
-You can find the list of all contributors in [README.md](./README.md).
+Original authors and contributors are credited in the [Project Maintenance and Attribution](./README.md#project-maintenance-and-attribution) section of the README and in [`.all-contributorsrc`](./.all-contributorsrc).
 
 There are few basic rules to ensure high quality of the boilerplate:
 

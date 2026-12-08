@@ -3,7 +3,7 @@
 Technical documentation for **React Boilerplate TypeScript**, the TypeScript port of [react-boilerplate](https://github.com/react-boilerplate/react-boilerplate). It explains how this codebase works, how to build and test it, and how its TypeScript conventions differ from the original JavaScript boilerplate.
 
 > [!NOTE]
-> **Legacy project.** This repository matches the final upstream release of the port (v4.1.0, April 2020), and the upstream repository is archived. The documentation describes the code as it is, using its pinned dependency versions (React 16.13, TypeScript 3.8, Redux 4, webpack 4). Recommendations for current tooling are kept in [modernization.md](modernization.md) so they are not confused with how the code actually works.
+> **Legacy project.** This repository's application code matches the final upstream release of the port (v4.1.0, April 2020), and the upstream repository is archived. The documentation describes the code as it is, using its pinned dependency versions (React 16.13, TypeScript 3.8, Redux 4, webpack 4). Recommendations for current tooling are kept in [modernization.md](modernization.md) so they are not confused with how the code actually works.
 
 ## Contents
 
@@ -53,7 +53,8 @@ The details, with diagrams, are in [architecture.md](architecture.md).
 
 - **react-boilerplate** was created by Max Stoiber. Its last JavaScript release is v4.0.0 (April 2019).
 - **The TypeScript port** began in 2018. The first TypeScript implementation commit in this history, "app re-implemented with ts", is dated 2018-09-25. The port was maintained by Can Sahin and contributors until v4.1.0, when the [upstream repository](https://github.com/react-boilerplate/react-boilerplate-typescript) was archived and development moved to [react-boilerplate-cra-template](https://github.com/react-boilerplate/react-boilerplate-cra-template).
-- Its typing approach follows [react-redux-typescript-guide](https://github.com/piotrwitek/react-redux-typescript-guide), which is worth reading alongside [key-notes.md](general/key-notes.md).
+- **This repository**, [nicobaluyut1999/react-boilerplate-typescript](https://github.com/nicobaluyut1999/react-boilerplate-typescript), is maintained by [Nico Baluyut](https://github.com/nicobaluyut1999). Its changes since the upstream release are limited to documentation and project metadata.
+- The port's typing approach follows [react-redux-typescript-guide](https://github.com/piotrwitek/react-redux-typescript-guide), which is worth reading alongside [key-notes.md](general/key-notes.md).
 - Topics these docs don't cover (for example the general JavaScript, CSS and deployment guides) are in the [original react-boilerplate documentation](https://github.com/react-boilerplate/react-boilerplate/tree/master/docs). That documentation describes the JavaScript version, so check the [key notes](general/key-notes.md) for where the TypeScript port differs.
 
 The project is MIT-licensed. Copyright (c) 2019 Maximilian Stoiber; see [LICENSE.md](../LICENSE.md).

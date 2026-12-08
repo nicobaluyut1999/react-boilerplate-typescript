@@ -1,16 +1,60 @@
 {
   "name": "react-boilerplate-typescript",
   "version": "4.1.0",
-  "description": "A highly scalable, offline-first foundation with the best DX and a focus on performance and best practices",
+  "description": "TypeScript port of react-boilerplate: a React 16 single-page application starter with Redux, Redux-Saga, code-split routes, runtime reducer and saga injection, react-intl internationalization, offline support and a Jest test suite.",
+  "keywords": [
+    "react",
+    "typescript",
+    "redux",
+    "redux-saga",
+    "reselect",
+    "react-router",
+    "styled-components",
+    "react-intl",
+    "i18n",
+    "code-splitting",
+    "webpack",
+    "jest",
+    "react-testing-library",
+    "service-worker",
+    "boilerplate"
+  ],
+  "homepage": "https://github.com/nicobaluyut1999/react-boilerplate-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/nicobaluyut1999/react-boilerplate-typescript/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "git://github.com/react-boilerplate/react-boilerplate-typescript.git"
+    "url": "git+https://github.com/nicobaluyut1999/react-boilerplate-typescript.git"
   },
   "engines": {
     "npm": ">=6.4.1",
     "node": ">=10.13.0"
   },
-  "author": "Max Stoiber",
+  "author": {
+    "name": "Max Stoiber",
+    "url": "https://github.com/mxstbr"
+  },
+  "contributors": [
+    {
+      "name": "Can Sahin",
+      "url": "https://github.com/Can-Sahin"
+    },
+    {
+      "name": "Gray Strider",
+      "url": "https://github.com/GrayStrider"
+    },
+    {
+      "name": "Rajat Kanti Nandi",
+      "url": "https://github.com/rajatkantinandi"
+    }
+  ],
+  "maintainers": [
+    {
+      "name": "Nico Baluyut",
+      "url": "https://github.com/nicobaluyut1999"
+    }
+  ],
   "license": "MIT",
   "scripts": {
     "analyze:clean": "rimraf stats.json",
