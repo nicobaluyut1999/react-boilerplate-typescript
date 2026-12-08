@@ -1,6 +1,6 @@
 # React Boilerplate TypeScript
 
-[![Status: archived upstream](https://img.shields.io/badge/status-archived%20upstream-lightgrey)](#project-maintenance-and-attribution)
+[![Status: archived upstream](https://img.shields.io/badge/status-archived%20upstream-lightgrey)](#ownership-contributions-and-attribution)
 [![React 16.13](https://img.shields.io/badge/React-16.13-61DAFB?logo=react&logoColor=white)](https://legacy.reactjs.org/)
 [![TypeScript 3.8](https://img.shields.io/badge/TypeScript-3.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Redux 4 + Redux-Saga 1](https://img.shields.io/badge/Redux%204-Redux--Saga%201-764ABC?logo=redux&logoColor=white)](https://redux-saga.js.org/)
@@ -11,7 +11,7 @@
 The TypeScript port of [react-boilerplate](https://github.com/react-boilerplate/react-boilerplate): a starter for single-page React apps that wires up Redux, Redux-Saga, routes split into separate code bundles, translations and offline support. It includes a small demo app that lists a GitHub user's repositories.
 
 > [!IMPORTANT]
-> **The upstream project is archived, and this is a legacy codebase.** This repository, maintained by [Nico Baluyut](https://github.com/nicobaluyut1999), is a copy of the final release (v4.1.0, April 2020) of [react-boilerplate/react-boilerplate-typescript](https://github.com/react-boilerplate/react-boilerplate-typescript). That repository is archived, and its maintainers moved development to [react-boilerplate-cra-template](https://github.com/react-boilerplate/react-boilerplate-cra-template). Changes here since that release are limited to documentation and project metadata: the application code is unchanged, and its dependencies date from early 2020 (React 16.13, TypeScript 3.8, webpack 4). Read [Known Limitations](#known-limitations) before running it.
+> **The upstream project is archived, and this is a legacy codebase.** This repository, owned and maintained by [Nico Baluyut](https://github.com/nicobaluyut1999), is based on the final release (v4.1.0, April 2020) of [react-boilerplate/react-boilerplate-typescript](https://github.com/react-boilerplate/react-boilerplate-typescript). That repository is archived, and its maintainers moved development to [react-boilerplate-cra-template](https://github.com/react-boilerplate/react-boilerplate-cra-template). Work in this repository so far covers documentation, compatibility testing and project metadata (see [Ownership, Contributions and Attribution](#ownership-contributions-and-attribution)). The application code is upstream's, unchanged apart from the demo's sample username, and its dependencies date from early 2020 (React 16.13, TypeScript 3.8, webpack 4). Read [Known Limitations](#known-limitations) before running it.
 
 ## Contents
 
@@ -24,8 +24,11 @@ The TypeScript port of [react-boilerplate](https://github.com/react-boilerplate/
 - [Development Commands](#development-commands)
 - [Testing and Code Quality](#testing-and-code-quality)
 - [Engineering Decisions](#engineering-decisions)
+- [Performance Optimizations](#performance-optimizations)
+- [Technical Challenges and Solutions](#technical-challenges-and-solutions)
 - [Known Limitations](#known-limitations)
-- [Project Maintenance and Attribution](#project-maintenance-and-attribution)
+- [Planned Work](#planned-work)
+- [Ownership, Contributions and Attribution](#ownership-contributions-and-attribution)
 - [License](#license)
 
 ## Overview
@@ -37,6 +40,15 @@ It addresses three problems:
 - **Keeping the app maintainable as it grows.** Each feature lives in its own folder with its own state, side effects, messages and tests. A route's reducer and saga are added to the store only when the route loads, so the initial bundle and the root reducer don't grow with every feature.
 - **Type safety across the Redux layer.** Action types are derived from the action creators, reducers receive a union of those types, and the root state type checks every selector and every reducer-injection key.
 - **Consistency.** Code generators create new components, containers and languages that follow the same structure and include tests.
+
+### Objectives of this repository
+
+This repository keeps the port's final release as a working, documented reference, and records what it takes to run it today:
+
+- **Document the architecture from the source code,** including the parts that are easy to misread, such as when reducers and sagas are added, how long sagas run, and the compile pipeline. See [`docs/`](docs/README.md).
+- **Check the project on a current toolchain** (Node.js 22, npm 10) and record what works, what breaks, and the workaround for each failure.
+- **Provide tested examples** of the typed Redux patterns, using the pinned dependency versions.
+- **Plan a realistic upgrade path** to current React, TypeScript and Redux tooling.
 
 ## Technical Stack
 
@@ -317,11 +329,38 @@ All scripts are defined in [`package.json`](package.json).
 | Express server for both development and production | One entry point; response compression; optional tunnel | Extra server code compared with webpack-dev-server or a static host |
 | `strict` mode with `noImplicitAny` and `strictFunctionTypes` turned off | Easier to adopt and to write generator templates | Allows implicit `any`; upstream documents this as "NOT a super strictly typed code" |
 
+## Performance Optimizations
+
+These optimizations are part of the upstream build and runtime setup. They are listed here because they shape how the app loads. No benchmarks have been recorded for this repository.
+
+- **Route-level code splitting.** Each page is a separate chunk loaded through `React.lazy` ([`app/utils/loadable.tsx`](app/utils/loadable.tsx)), and each page's reducer and saga ship inside that chunk and are added to the store at runtime.
+- **Long-term caching.** Production file names carry content hashes. The webpack runtime has its own chunk, and every npm package gets its own `npm.<package>` chunk, so updating one dependency doesn't invalidate the others in the browser cache.
+- **Fewer re-renders.** Reselect selector factories memoize derived state, and `createStructuredSelector` gives each container one subscription.
+- **Smaller production bundles.** Terser minification; Babel removes `propTypes` and applies the inline-elements, constant-elements and lodash plugins; images under 10 KB are inlined and PNG/GIF files are optimized; larger assets get `.gz` copies, and the Express server compresses responses.
+- **Polyfills only when needed.** The `Intl` polyfill and its locale data load only when the browser lacks `Intl`. The web font is applied only after it has loaded, using FontFaceObserver.
+- **Offline caching.** In production a service worker (network-first) caches the app shell and chunks.
+
+Details are in [docs/build-and-deployment.md](docs/build-and-deployment.md).
+
+## Technical Challenges and Solutions
+
+These findings come from installing, testing, building and documenting the project on Node.js 22.19 and npm 10.9 (Windows 11) in December 2026. The full write-up, with a tested or untested label on each fix, is in [docs/troubleshooting.md](docs/troubleshooting.md).
+
+| Challenge | Root cause found | Solution and status |
+| --- | --- | --- |
+| Production build fails on Node 22 with an error from offline-plugin's loader (`callback(): The callback was already called`) | webpack 4 uses the MD4 hash, which OpenSSL 3 disables; the failure appears as a secondary loader error | `NODE_OPTIONS=--openssl-legacy-provider`: **tested**, the build succeeds |
+| ESLint crashes before linting anything | `eslint-import-resolver-webpack` 0.12 looks for the relative webpack config path inside a `node_modules` package | With only the TypeScript resolver, the remaining lint output came down to 3 errors on two inline-loader imports: **diagnosed**; config fix documented, not applied |
+| Prettier rejects every line on Windows | `core.autocrlf=true` checks files out with CRLF line endings; Prettier 2.0 expects LF | `endOfLine: auto`: **tested**; repository-wide alternatives documented |
+| `lint:css` finds no files on Windows | `cmd.exe` passes single quotes through as part of the file pattern | Double-quoted pattern: **tested**, stylelint passes |
+| `npm test` stops before running any test | The `pretest` step runs the failing linters | Run Jest directly: **tested**, 70 suites and 212 tests pass |
+| Documentation examples had to match 2020-era typings | `ThemeProvider` in styled-components 4 accepts a single child; importing domain types into `types.ts` created an import cycle | An example feature was type-checked, linted and tested (10 tests) against the pinned versions; domain types moved to `models.ts` |
+| Comments and code don't always match | The default `DAEMON` saga mode never cancels `HomePage`'s saga, despite a comment saying it does; no AppCache is generated, despite a comment mentioning it; the `.gz` route in `server/index.js` can't run | Documented in [docs/architecture.md](docs/architecture.md) and [docs/build-and-deployment.md](docs/build-and-deployment.md) |
+
 ## Known Limitations
 
 **Maintenance**
 
-- The upstream project is archived. This copy receives no dependency or security updates, and `npm ci` installs packages whose known security issues have not been fixed.
+- The upstream project is archived. Dependencies in this repository have not been updated since 2020 (see [Planned Work](#planned-work)), and `npm ci` installs packages with known, unfixed security issues.
 
 **Outdated dependencies**
 
@@ -335,14 +374,14 @@ All scripts are defined in [`package.json`](package.json).
 | TypeScript | 3.8 | Lacks many newer language and type features |
 | webpack | 4.42 | Needs `--openssl-legacy-provider` on Node 17+ |
 | Jest / ts-jest | 25 | Several major versions behind |
-| offline-plugin | 5.0 | Its AppCache fallback no longer exists in browsers; only the service worker part applies |
+| offline-plugin | 5.0 | Unmaintained. Only a service worker is generated (AppCache is off by default); Workbox is the current standard |
 | `core-js` 2 (transitive) | 2.6 | Deprecated |
 
 **Tooling and environment**
 
 - The build and the linters fail on Node 22 without workarounds (see the [results table](#results-on-a-current-node-release)). The ESLint crash and the quoted `lint:css` pattern also make `npm test` fail, because `pretest` runs the linters first.
 - `.travis.yml` and `appveyor.yml` target the original project's CI accounts, and travis-ci.org has shut down. This copy has no working CI.
-- `package-lock.json` uses lockfile version 1 and still names the package `react-boilerplate@4.0.0`.
+- `package-lock.json` uses lockfile version 1. With npm 7 or later, `npm install` rewrites it, so use `npm ci`.
 - `npm run start:tunnel` uses ngrok 3.2, which may not work with current ngrok accounts (not tested).
 
 **Code**
@@ -350,19 +389,44 @@ All scripts are defined in [`package.json`](package.json).
 - `noImplicitAny` and `strictFunctionTypes` are turned off, and the store and injector types use `any` in places.
 - The demo calls GitHub's unauthenticated REST API, which allows only a small number of requests per hour per IP address. The username is put into the URL without `encodeURIComponent`.
 - `request()` declares the return type `Promise<{} | { err: ResponseError }>`, but on failure it actually throws.
-- `HomePage` runs its initial-load `useEffect` with an empty dependency list, which the React hooks lint rule flags.
+- `HomePage` runs its initial-load `useEffect` with an empty dependency list. The `react-hooks/exhaustive-deps` rule isn't enabled, so lint doesn't flag this.
 - There is no backend. `server/` only serves the frontend; API routes would have to be added to it (see the comment in [`server/index.js`](server/index.js)).
 
-## Project Maintenance and Attribution
+## Planned Work
+
+The upgrade path is laid out in [docs/modernization.md](docs/modernization.md). **None of it has started yet.** The planned order:
+
+1. **Baseline:** fix the lint toolchain and add CI on a pinned Node.js LTS release.
+2. **TypeScript 5** and a current ESLint/typescript-eslint setup.
+3. **Vite** in place of webpack 4 (removing react-hot-loader and offline-plugin), and **Vitest** with current Testing Library versions.
+4. **React 18**, then 19.
+5. **React Router 6/7**, removing connected-react-router.
+6. **Redux Toolkit**, one feature at a time, with RTK Query considered for the GitHub API call.
+
+## Ownership, Contributions and Attribution
+
+**Ownership.** [nicobaluyut1999/react-boilerplate-typescript](https://github.com/nicobaluyut1999/react-boilerplate-typescript) is owned and maintained by [Nico Baluyut](https://github.com/nicobaluyut1999).
+
+**Work in this repository by Nico Baluyut** (see the commit history from December 2026 onwards):
+
+- **Technical documentation.** This README and the [`docs/`](docs/README.md) knowledge base: architecture, TypeScript key notes, code samples, testing, build and deployment, troubleshooting and the modernization roadmap, with 10 Mermaid diagrams checked by Mermaid's parser.
+- **Compatibility testing on Node.js 22.** Install, type check, test, lint and production build results; the root causes of each failure; and tested workarounds (see [Technical Challenges and Solutions](#technical-challenges-and-solutions)).
+- **Tested code examples.** An example feature (actions, reducer, selectors, saga, runtime injection, lazy route, i18n, tests) was type-checked, linted and tested against the pinned dependency versions before being published in [docs/general/code-samples.md](docs/general/code-samples.md).
+- **Code review findings.** Comments and behavior that disagree, typing gaps and an unreachable server route, all recorded in the docs with file references.
+- **Project metadata and governance.** `package.json` metadata, `CODEOWNERS`, the bug report and pull request templates, contributing guidelines and the Code of Conduct contact.
+
+**Upstream authorship.** The application's architecture, source code, build configuration, code generators and test suite were created by the upstream projects:
 
 - **Original project.** [react-boilerplate](https://github.com/react-boilerplate/react-boilerplate) was created by [Max Stoiber](https://github.com/mxstbr) and developed by its community. Its last release is v4.0.0 (April 2019).
 - **TypeScript port.** [react-boilerplate/react-boilerplate-typescript](https://github.com/react-boilerplate/react-boilerplate-typescript) was maintained by [Can Sahin](https://github.com/Can-Sahin), with contributions from [Gray Strider](https://github.com/GrayStrider) and [Rajat Kanti Nandi](https://github.com/rajatkantinandi) (see [`.all-contributorsrc`](.all-contributorsrc)). It brought the boilerplate's features to TypeScript and released v4.1.0 before being archived in April 2020. Its typing approach follows [react-redux-typescript-guide](https://github.com/piotrwitek/react-redux-typescript-guide).
-- **This repository.** [nicobaluyut1999/react-boilerplate-typescript](https://github.com/nicobaluyut1999/react-boilerplate-typescript) is a copy of that final release, maintained by [Nico Baluyut](https://github.com/nicobaluyut1999). Its application code, build configuration and tests are unchanged from upstream's last commit (`REPO MOVED`, 2020-04-25) and are the upstream authors' work. Later changes are limited to documentation (this README, [`docs/`](docs/README.md) and the contributing guidelines) and project metadata (`package.json` and the GitHub templates). For the authoritative commit history and contributor credits, see the upstream repository.
+This repository's application code is unchanged from upstream's last commit (`REPO MOVED`, 2020-04-25), apart from the demo's sample username. For the authoritative commit history and contributor credits, see the upstream repository.
 
 Further documentation:
 
+- [Documentation index](docs/README.md): reading order and quick start
+- [Architecture](docs/architecture.md), [Testing](docs/testing.md), [Build and deployment](docs/build-and-deployment.md), [Troubleshooting](docs/troubleshooting.md)
 - [TypeScript notes and differences from the JavaScript version](docs/general/key-notes.md)
-- [TypeScript code samples](docs/general/code-samples.md) (constants, actions, selectors, reducers, components)
+- [Code samples](docs/general/code-samples.md)
 - [Original react-boilerplate documentation](https://github.com/react-boilerplate/react-boilerplate/tree/master/docs)
 
 ## License

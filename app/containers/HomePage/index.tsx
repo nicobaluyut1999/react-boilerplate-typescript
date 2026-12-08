@@ -107,7 +107,7 @@ export default function HomePage() {
               <Input
                 id="username"
                 type="text"
-                placeholder="mxstbr"
+                placeholder="nicobaluyut1999"
                 value={username}
                 onChange={onChangeUsername}
               />

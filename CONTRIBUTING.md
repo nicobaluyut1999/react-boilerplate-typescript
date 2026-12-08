@@ -139,17 +139,14 @@ owners to license your work under the terms of the [MIT License](./LICENSE.md).
 
 # Collaborating guidelines
 
-Original authors and contributors are credited in the [Project Maintenance and Attribution](./README.md#project-maintenance-and-attribution) section of the README and in [`.all-contributorsrc`](./.all-contributorsrc).
+This repository is owned and maintained by [Nico Baluyut](https://github.com/nicobaluyut1999), who reviews and merges pull requests.
 
-There are few basic rules to ensure high quality of the boilerplate:
-
-- Before merging, a PR requires at least two approvals from the collaborators unless it's an architectural change, a large feature, etc. If it is, then at least 50% of the core team have to agree to merge it, with every team member having a full veto right. (i.e. every single one can block any PR)
-- A PR should remain open for at least two days before merging (does not apply for trivial contributions like fixing a typo). This way everyone has enough time to look into it.
+- Keep pull requests focused on one change, and describe what changed and how you verified it.
+- Run `npm run typecheck` and the test suite before opening a pull request. See [docs/troubleshooting.md](./docs/troubleshooting.md) for known lint and build issues on current Node.js versions.
+- Discuss architectural changes and new dependencies in an issue first.
 
 You are always welcome to discuss and propose improvements to this guideline.
 
-# Add yourself as a contributor
+# Credits
 
-This project follows the [All Contributors specification](https://allcontributors.org/). To add yourself to the table of contributors in the README file, please use the [bot](https://allcontributors.org/docs/en/bot/overview) or the [CLI](https://allcontributors.org/docs/en/cli/overview) as part of your PR.
-
-If you've already added yourself to the list and are making a new type of contribution, you can run it again and select the new contribution type.
+The application code comes from the original react-boilerplate and its TypeScript port. Their authors and contributors are credited in the [Ownership, Contributions and Attribution](./README.md#ownership-contributions-and-attribution) section of the README and in [`.all-contributorsrc`](./.all-contributorsrc).

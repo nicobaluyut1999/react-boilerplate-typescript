@@ -48,7 +48,7 @@ exports[`<HomePage /> should render and match the snapshot 1`] = `
           <input
             class="sc-fjdhpX bmAVzu"
             id="username"
-            placeholder="mxstbr"
+            placeholder="nicobaluyut1999"
             type="text"
             value=""
           />

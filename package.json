@@ -1,23 +1,21 @@
 {
   "name": "react-boilerplate-typescript",
   "version": "4.1.0",
-  "description": "TypeScript port of react-boilerplate: a React 16 single-page application starter with Redux, Redux-Saga, code-split routes, runtime reducer and saga injection, react-intl internationalization, offline support and a Jest test suite.",
+  "description": "A scalable, offline-first React and TypeScript application foundation focused on modular architecture, type safety, performance, maintainability, and developer experience.",
   "keywords": [
     "react",
     "typescript",
     "redux",
     "redux-saga",
-    "reselect",
-    "react-router",
-    "styled-components",
-    "react-intl",
-    "i18n",
-    "code-splitting",
     "webpack",
-    "jest",
-    "react-testing-library",
-    "service-worker",
-    "boilerplate"
+    "frontend",
+    "boilerplate",
+    "starter-template",
+    "pwa",
+    "offline-first",
+    "styled-components",
+    "code-splitting",
+    "software-architecture"
   ],
   "homepage": "https://github.com/nicobaluyut1999/react-boilerplate-typescript#readme",
   "bugs": {
